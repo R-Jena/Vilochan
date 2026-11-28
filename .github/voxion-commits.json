@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-11-28T06:39:42.496401+00:00",
+  "updated_at": "2026-11-28T06:40:13.513274+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -111,6 +111,20 @@
       "github_actor": "R-Jena",
       "committed_at": "2026-11-28T12:09:29+05:30",
       "subject": "build: add portable Makefile with build and git rebase/push targets",
+      "body": "",
+      "files_changed": [
+        "Makefile",
+        "push"
+      ]
+    },
+    {
+      "sha": "6378d3ebd4ddf9f6911f407078d3dbfacd0c313a",
+      "short_sha": "6378d3e",
+      "author_name": "R-Jena",
+      "author_email": "rudrajena.ventures@outlook.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-11-28T12:09:58+05:30",
+      "subject": "fix(Makefile): avoid shell redirection in help echo and remove stray file",
       "body": "",
       "files_changed": [
         "Makefile",
