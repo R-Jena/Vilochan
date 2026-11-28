@@ -70,7 +70,7 @@ help:
 	@echo   make dist         - Assemble static frontend + wasm into $(DIST_DIR)/
 	@echo   make serve        - Serve $(DIST_DIR)/ locally with CSP + WASM MIME
 	@echo   make clean        - Remove generated build and dist artifacts
-	@echo   make push MSG=... - git add -> rebase -> commit -> push to $(REMOTE)/$(BRANCH)
+	@echo   make push MSG=... - git add, rebase, commit, and push to $(REMOTE)/$(BRANCH)
 
 cli:
 	@$(PYTHON) -c "import os; os.makedirs('$(NAT_DIR)', exist_ok=True)"
