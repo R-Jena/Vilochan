@@ -1,0 +1,177 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '.github/voxion-commits.json'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  hygiene:
+    name: Repo & Policy Checks
+    if: "!startsWith(github.event.head_commit.message, 'chore(voxion-bot):')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify zero Node/React/bundler artifacts
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          forbidden = [
+              "package.json",
+              "package-lock.json",
+              "yarn.lock",
+              "pnpm-lock.yaml",
+              "node_modules",
+          ]
+          found = [p for p in forbidden if Path(p).exists()]
+          if found:
+              print(f"Forbidden JS/bundler files detected: {found}", file=sys.stderr)
+              sys.exit(1)
+          print("Zero Node/npm/bundler files present.")
+          PY
+
+      - name: Validate JSON and Makefile dry-run
+        run: |
+          python3 -m json.tool .github/voxion-commits.json > /dev/null
+          make -n all PYTHON=python3 > /dev/null
+          echo "Makefile and JSON checks passed."
+
+  native:
+    name: Native C11 (${{ matrix.compiler }})
+    if: "!startsWith(github.event.head_commit.message, 'chore(voxion-bot):')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install clang when selected
+        if: matrix.compiler == 'clang'
+        run: |
+          if ! command -v clang >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends clang
+          fi
+
+      - name: Build CLI and run ASan/UBSan unit tests
+        env:
+          CC: ${{ matrix.compiler }}
+        run: |
+          if [ -s cli/main.c ] && [ -s engine/src/engine.c ]; then
+            make cli CC="$CC" PYTHON=python3 SANITIZE=1
+          else
+            echo "CLI/engine placeholders not populated yet; skipping CLI build."
+          fi
+
+          if [ -s tests/unit/test_runner.c ] && [ -s engine/src/engine.c ]; then
+            make test CC="$CC" PYTHON=python3 SANITIZE=1
+          else
+            echo "Unit test placeholders not populated yet; skipping unit tests."
+          fi
+
+  wasm:
+    name: Bare-Metal WASM (wasm32-nostdlib)
+    if: "!startsWith(github.event.head_commit.message, 'chore(voxion-bot):')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and verify dist/vilochan.wasm
+        run: |
+          if [ ! -s engine/abi/wasm_exports.c ] || [ ! -s engine/src/engine.c ]; then
+            echo "WASM ABI/engine placeholders not populated yet; skipping wasm32 build."
+            exit 0
+          fi
+
+          if ! command -v clang >/dev/null 2>&1 || ! command -v wasm-ld >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends clang lld
+          fi
+
+          if [ -s tools/build_wasm.sh ]; then
+            bash tools/build_wasm.sh
+          else
+            make wasm PYTHON=python3
+          fi
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          wasm = Path("dist/vilochan.wasm")
+          if not wasm.is_file():
+              print("Missing dist/vilochan.wasm", file=sys.stderr)
+              sys.exit(1)
+          data = wasm.read_bytes()
+          if data[:4] != b"\x00asm":
+              print("Invalid WASM magic header", file=sys.stderr)
+              sys.exit(1)
+          print(f"Built dist/vilochan.wasm ({len(data)} bytes)")
+          PY
+
+      - name: Upload WASM artifact
+        if: hashFiles('dist/vilochan.wasm') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: vilochan-wasm
+          path: dist/vilochan.wasm
+          if-no-files-found: ignore
+
+  python-and-dist:
+    name: Fixtures, Differential & Dist
+    if: "!startsWith(github.event.head_commit.message, 'chore(voxion-bot):')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Python fixtures, diff verify, E2E, and dist assembly
+        run: |
+          if [ -s tools/gen_fixtures.py ]; then
+            make fixtures PYTHON=python3
+          else
+            echo "Fixture generator placeholder not populated yet; skipping."
+          fi
+
+          if [ -s tools/diff_verify.py ] && [ -s cli/main.c ] && [ -s engine/src/engine.c ]; then
+            make diff PYTHON=python3 SANITIZE=1
+          else
+            echo "Differential verifier/CLI not populated yet; skipping."
+          fi
+
+          if [ -s tests/integration/test_e2e_cli.py ] && [ -s cli/main.c ] && [ -s engine/src/engine.c ]; then
+            make integration PYTHON=python3 SANITIZE=1
+          else
+            echo "Integration test/CLI not populated yet; skipping."
+          fi
+
+          if [ -s web/index.html ]; then
+            make dist PYTHON=python3
+          else
+            echo "Frontend placeholder not populated yet; skipping dist assembly."
+          fi

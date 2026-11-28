@@ -1,0 +1,85 @@
+name: Fuzz
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  push:
+    branches:
+      - main
+    paths:
+      - 'engine/**'
+      - 'tests/fuzz/**'
+      - '.github/workflows/fuzz.yml'
+  workflow_dispatch:
+    inputs:
+      max_total_time:
+        description: 'libFuzzer run duration in seconds'
+        required: false
+        default: '60'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  libfuzzer:
+    name: libFuzzer (ASan + UBSan)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check fuzz target readiness
+        id: ready
+        run: |
+          if [ -s tests/fuzz/fuzz_pcap.c ] && [ -s engine/src/engine.c ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Fuzz target/engine placeholders not populated yet; skipping fuzz run."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install clang and fuzzer runtime
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          if ! command -v clang >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends clang
+          fi
+
+      - name: Build libFuzzer binary and seed corpus
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          make fuzz CLANG=clang PYTHON=python3
+          mkdir -p build/fuzz/corpus build/fuzz/artifacts
+          if [ -s tools/gen_fixtures.py ]; then
+            make fixtures PYTHON=python3
+            cp -f build/fixtures/*.pcap build/fuzz/corpus/ 2>/dev/null || true
+          fi
+
+      - name: Run libFuzzer
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          FUZZ_SECONDS: ${{ inputs.max_total_time || '60' }}
+        run: |
+          case "$FUZZ_SECONDS" in
+            ''|*[!0-9]*) FUZZ_SECONDS=60 ;;
+          esac
+          ./build/fuzz/fuzz_pcap \
+            -max_total_time="$FUZZ_SECONDS" \
+            -rss_limit_mb=2048 \
+            -artifact_prefix=build/fuzz/artifacts/ \
+            build/fuzz/corpus
+
+      - name: Upload fuzzer artifacts on failure
+        if: failure() && steps.ready.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-crash-artifacts
+          path: build/fuzz/artifacts/
+          if-no-files-found: ignore
