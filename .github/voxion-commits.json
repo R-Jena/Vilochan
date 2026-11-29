@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-11-29T06:51:30.509242+00:00",
+  "updated_at": "2026-11-29T06:54:17.697083+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -161,6 +161,27 @@
         ".github/PULL_REQUEST_TEMPLATE.md",
         ".github/dependabot.yml",
         ".github/workflows/release.yml"
+      ]
+    },
+    {
+      "sha": "5d13d7744f1b5946da4c98cc91f3acb77dfd6492",
+      "short_sha": "5d13d77",
+      "author_name": "R-Jena",
+      "author_email": "rudrajena.ventures@outlook.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-11-29T12:24:05+05:30",
+      "subject": "chore: add repo standards, formatting, license, security, and contributing docs",
+      "body": "",
+      "files_changed": [
+        ".clang-format",
+        ".editorconfig",
+        ".gitattributes",
+        ".gitignore",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "SECURITY.md",
+        "requirements-dev.txt"
       ]
     }
   ]
