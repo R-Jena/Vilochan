@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-11-29T06:58:42.090845+00:00",
+  "updated_at": "2026-11-29T07:01:04.886913+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -195,6 +195,21 @@
       "body": "",
       "files_changed": [
         "render.yaml"
+      ]
+    },
+    {
+      "sha": "11a21a0dde3ba9e538d65837227aae85860fe462",
+      "short_sha": "11a21a0",
+      "author_name": "R-Jena",
+      "author_email": "rudrajena.ventures@outlook.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-11-29T12:30:53+05:30",
+      "subject": "docs: specify binary ABI v1, architecture, and threat detector math",
+      "body": "",
+      "files_changed": [
+        "docs/ABI_SPEC.md",
+        "docs/ARCHITECTURE.md",
+        "docs/THREAT_RULES.md"
       ]
     }
   ]
