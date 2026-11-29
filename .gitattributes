@@ -1,0 +1,28 @@
+# Normalize line endings across Windows and Linux CI
+* text=auto eol=lf
+
+# Explicit text sources
+*.c     text eol=lf
+*.h     text eol=lf
+*.py    text eol=lf
+*.sh    text eol=lf
+*.html  text eol=lf
+*.css   text eol=lf
+*.js    text eol=lf
+*.svg   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+Makefile text eol=lf
+
+# Windows batch files if ever added
+*.bat   text eol=crlf
+
+# Binary formats
+*.wasm  binary
+*.pcap  binary
+*.pcapng binary
+*.png   binary
+*.jpg   binary
+*.ico   binary

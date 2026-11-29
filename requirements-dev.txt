@@ -1,0 +1,5 @@
+# Vilochan uses Python 3 standard library only for all scripts in tools/ and tests/integration/.
+# Zero third-party runtime or tooling packages are required.
+#
+# Optional local formatting/linting tools (only if you choose to run them manually in CI):
+# ruff==0.8.0

@@ -1,0 +1,39 @@
+# Native, fuzz, and fixture build outputs (keep directory .gitkeep files)
+build/native/*
+!build/native/.gitkeep
+build/fuzz/*
+!build/fuzz/.gitkeep
+build/fixtures/*
+!build/fixtures/.gitkeep
+build/release/
+
+# Compiled objects and binaries
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+*.dSYM/
+
+# Fuzzer crash/leak artifacts
+crash-*
+leak-*
+timeout-*
+oom-*
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
