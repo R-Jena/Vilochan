@@ -1,0 +1,92 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0)'
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    name: Build & Publish Release
+    if: github.repository == 'R-Jena/Vilochan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install clang and lld
+        run: |
+          if ! command -v clang >/dev/null 2>&1 || ! command -v wasm-ld >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends clang lld
+          fi
+
+      - name: Verify, build, and package artifacts
+        id: pkg
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          TAG="${INPUT_TAG:-$REF_NAME}"
+          if [ -z "$TAG" ]; then
+            echo "Missing release tag" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+          mkdir -p build/release
+          if [ ! -s engine/src/engine.c ] || [ ! -s cli/main.c ] || [ ! -s engine/abi/wasm_exports.c ]; then
+            echo "Engine/CLI/WASM sources are still placeholders; aborting release package." >&2
+            exit 1
+          fi
+
+          make test CC=clang PYTHON=python3 SANITIZE=1
+          make cli CC=clang PYTHON=python3 SANITIZE=0
+          make wasm CLANG=clang PYTHON=python3
+          make dist PYTHON=python3
+
+          if [ -s tools/diff_verify.py ] && [ -s tools/gen_fixtures.py ]; then
+            make diff PYTHON=python3 SANITIZE=0
+          fi
+
+          cp build/native/vilochan "build/release/vilochan-linux-x86_64-${TAG}"
+          tar -czf "build/release/vilochan-dist-${TAG}.tar.gz" -C dist .
+
+          (
+            cd build/release
+            sha256sum "vilochan-linux-x86_64-${TAG}" "vilochan-dist-${TAG}.tar.gz" > SHA256SUMS.txt
+          )
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.pkg.outputs.tag }}
+        run: |
+          gh release create "$TAG" \
+            "build/release/vilochan-linux-x86_64-${TAG}" \
+            "build/release/vilochan-dist-${TAG}.tar.gz" \
+            "build/release/SHA256SUMS.txt" \
+            --title "Vilochan ${TAG}" \
+            --generate-notes \
+            --verify-tag || \
+          gh release upload "$TAG" \
+            "build/release/vilochan-linux-x86_64-${TAG}" \
+            "build/release/vilochan-dist-${TAG}.tar.gz" \
+            "build/release/SHA256SUMS.txt" \
+            --clobber
