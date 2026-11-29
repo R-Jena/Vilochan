@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-11-28T06:46:44.418869+00:00",
+  "updated_at": "2026-11-29T06:51:30.509242+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -143,6 +143,24 @@
       "files_changed": [
         ".github/workflows/ci.yml",
         ".github/workflows/fuzz.yml"
+      ]
+    },
+    {
+      "sha": "3c40ff386c561c347da673d6be5b3e50f4502402",
+      "short_sha": "3c40ff3",
+      "author_name": "R-Jena",
+      "author_email": "rudrajena.ventures@outlook.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-11-29T12:21:19+05:30",
+      "subject": "ci: add release workflow, dependabot, and GitHub issue/PR templates",
+      "body": "",
+      "files_changed": [
+        ".github/ISSUE_TEMPLATE/bug_report.md",
+        ".github/ISSUE_TEMPLATE/config.yml",
+        ".github/ISSUE_TEMPLATE/feature_request.md",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".github/dependabot.yml",
+        ".github/workflows/release.yml"
       ]
     }
   ]
