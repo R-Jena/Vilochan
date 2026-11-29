@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-11-29T07:08:49.540297+00:00",
+  "updated_at": "2026-11-29T07:10:54.446380+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -224,6 +224,21 @@
       "files_changed": [
         "engine/include/vilochan/engine.h",
         "engine/include/vilochan/types.h"
+      ]
+    },
+    {
+      "sha": "25b8a871e0fbbc5d9512614e9ed2a5e18f1b9358",
+      "short_sha": "25b8a87",
+      "author_name": "R-Jena",
+      "author_email": "rudrajena.ventures@outlook.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-11-29T12:40:42+05:30",
+      "subject": "feat(engine): add pcap, network dissection, and detector headers",
+      "body": "",
+      "files_changed": [
+        "engine/include/vilochan/detectors.h",
+        "engine/include/vilochan/net.h",
+        "engine/include/vilochan/pcap.h"
       ]
     }
   ]
