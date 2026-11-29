@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-11-29T07:12:17.075248+00:00",
+  "updated_at": "2026-11-29T07:15:18.871882+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -252,6 +252,19 @@
       "body": "",
       "files_changed": [
         "engine/src/pcap_reader.c"
+      ]
+    },
+    {
+      "sha": "469ca81a522ce4ebec454cd81331eb8642abebd0",
+      "short_sha": "469ca81",
+      "author_name": "R-Jena",
+      "author_email": "rudrajena.ventures@outlook.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-11-29T12:45:05+05:30",
+      "subject": "feat(engine): implement bounds-checked L2/L3 Ethernet, VLAN, ARP, and IPv4 decoder",
+      "body": "",
+      "files_changed": [
+        "engine/src/proto_decode.c"
       ]
     }
   ]
