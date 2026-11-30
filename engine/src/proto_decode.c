@@ -41,9 +41,142 @@ static void proto_reset_decoded(VlcDecodedPacket *out) {
     out->dns_qname[0]    = '\0';
 }
 
-/* L7 DNS hook populated in Sub-phase 4.3. */
+/* Bounded DNS wire QNAME decoder with compression-pointer cycle guard: O(L) <= 255 bytes. */
+bool vlc_decode_dns_qname(const uint8_t *dns_msg,
+                          size_t         dns_len,
+                          size_t         offset,
+                          char          *out_name,
+                          size_t         out_cap,
+                          uint16_t      *out_len,
+                          size_t        *next_offset) {
+    if (dns_msg == NULL || out_name == NULL || out_cap == 0u || offset >= dns_len) {
+        return false;
+    }
+
+    size_t   cur         = offset;
+    size_t   end_offset  = offset;
+    bool     jumped      = false;
+    uint32_t jumps       = 0u;
+    uint32_t label_count = 0u;
+    size_t   pos         = 0u;
+
+    while (cur < dns_len) {
+        uint8_t tag = dns_msg[cur];
+
+        if (tag == 0u) {
+            if (!jumped) {
+                end_offset = cur + 1u;
+            }
+            out_name[pos] = '\0';
+            if (out_len != NULL) {
+                *out_len = (uint16_t)pos;
+            }
+            if (next_offset != NULL) {
+                *next_offset = end_offset;
+            }
+            return true;
+        }
+
+        uint8_t mode = (uint8_t)(tag & 0xC0u);
+        if (mode == 0xC0u) {
+            if (cur + 1u >= dns_len || jumps >= 16u) {
+                return false;
+            }
+            size_t ptr = ((size_t)(tag & 0x3Fu) << 8) | (size_t)dns_msg[cur + 1u];
+            if (ptr >= dns_len || ptr == cur) {
+                return false;
+            }
+            if (!jumped) {
+                end_offset = cur + 2u;
+                jumped     = true;
+            }
+            cur = ptr;
+            jumps += 1u;
+            continue;
+        }
+
+        if (mode != 0x00u) {
+            /* Extended/reserved label types are invalid in standard QNAME. */
+            return false;
+        }
+
+        size_t label_len = (size_t)tag;
+        if (label_count >= 128u || label_len > 63u || label_len > (dns_len - cur - 1u)) {
+            return false;
+        }
+
+        size_t need_dot = (pos > 0u) ? 1u : 0u;
+        if (pos + need_dot + label_len >= out_cap) {
+            return false;
+        }
+
+        if (need_dot != 0u) {
+            out_name[pos++] = '.';
+        }
+        for (size_t i = 0u; i < label_len; ++i) {
+            uint8_t ch = dns_msg[cur + 1u + i];
+            out_name[pos++] = (ch >= 0x20u && ch <= 0x7Eu) ? (char)ch : '?';
+        }
+
+        cur += 1u + label_len;
+        label_count += 1u;
+    }
+
+    return false;
+}
+
+/* L7 DNS dissector for UDP/53 and TCP/53 (2-byte RFC 1035 framing). */
 static void decode_l7(VlcDecodedPacket *out) {
-    (void)out;
+    if (out->src_port != VLC_DNS_PORT && out->dst_port != VLC_DNS_PORT) {
+        return;
+    }
+    if (out->l7_data == NULL || out->l7_len == 0u) {
+        return;
+    }
+
+    const uint8_t *dns_msg = out->l7_data;
+    size_t         dns_len = (size_t)out->l7_len;
+
+    if (out->has_tcp) {
+        if (dns_len < 2u) {
+            return;
+        }
+        uint16_t tcp_dns_len = vlc_read_u16_be(dns_msg);
+        if (tcp_dns_len < VLC_DNS_HDR_LEN || (size_t)tcp_dns_len > dns_len - 2u) {
+            return;
+        }
+        dns_msg += 2u;
+        dns_len = (size_t)tcp_dns_len;
+    }
+
+    if (dns_len < VLC_DNS_HDR_LEN) {
+        return;
+    }
+
+    uint16_t flags   = vlc_read_u16_be(dns_msg + 2u);
+    uint16_t qdcount = vlc_read_u16_be(dns_msg + 4u);
+
+    out->has_dns         = true;
+    out->dns_is_response = ((flags & 0x8000u) != 0u);
+    out->dns_qdcount     = qdcount;
+
+    if (qdcount >= 1u) {
+        size_t after_qname = 0u;
+        if (vlc_decode_dns_qname(dns_msg,
+                                 dns_len,
+                                 VLC_DNS_HDR_LEN,
+                                 out->dns_qname,
+                                 VLC_DNS_QNAME_MAX,
+                                 &out->dns_qname_len,
+                                 &after_qname)) {
+            if (after_qname <= dns_len && (dns_len - after_qname) >= 4u) {
+                out->dns_qtype = vlc_read_u16_be(dns_msg + after_qname);
+            }
+        } else {
+            out->dns_qname[0]  = '\0';
+            out->dns_qname_len = 0u;
+        }
+    }
 }
 
 /* Bounds-checked L4 TCP segment dissector: O(1) time & space. */
