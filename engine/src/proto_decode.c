@@ -41,11 +41,79 @@ static void proto_reset_decoded(VlcDecodedPacket *out) {
     out->dns_qname[0]    = '\0';
 }
 
-/* L4/L7 hooks populated in Sub-phases 4.2 and 4.3. */
-static bool decode_l4(VlcDecodedPacket *out, const uint8_t *l4, size_t l4_len) {
+/* L7 DNS hook populated in Sub-phase 4.3. */
+static void decode_l7(VlcDecodedPacket *out) {
     (void)out;
-    (void)l4;
-    (void)l4_len;
+}
+
+/* Bounds-checked L4 TCP segment dissector: O(1) time & space. */
+static bool decode_tcp(VlcDecodedPacket *out, const uint8_t *l4, size_t l4_len) {
+    if (l4_len < VLC_TCP_MIN_LEN) {
+        out->malformed = true;
+        return false;
+    }
+
+    size_t doff_bytes = (size_t)(l4[12] >> 4) * 4u;
+    if (doff_bytes < VLC_TCP_MIN_LEN || doff_bytes > l4_len) {
+        out->malformed = true;
+        return false;
+    }
+
+    out->has_tcp   = true;
+    out->src_port  = vlc_read_u16_be(l4 + 0u);
+    out->dst_port  = vlc_read_u16_be(l4 + 2u);
+    out->tcp_flags = l4[13];
+
+    size_t payload_len = l4_len - doff_bytes;
+    out->l7_data = (payload_len > 0u) ? (l4 + doff_bytes) : NULL;
+    out->l7_len  = (uint32_t)payload_len;
+
+    decode_l7(out);
+    return true;
+}
+
+/* Bounds-checked L4 UDP datagram dissector: O(1) time & space. */
+static bool decode_udp(VlcDecodedPacket *out, const uint8_t *l4, size_t l4_len) {
+    if (l4_len < VLC_UDP_HDR_LEN) {
+        out->malformed = true;
+        return false;
+    }
+
+    uint16_t udp_len = vlc_read_u16_be(l4 + 4u);
+    if ((size_t)udp_len < VLC_UDP_HDR_LEN) {
+        out->malformed = true;
+        return false;
+    }
+
+    size_t avail_udp = l4_len;
+    if ((size_t)udp_len < l4_len) {
+        avail_udp = (size_t)udp_len;
+    } else if ((size_t)udp_len > l4_len) {
+        out->malformed = true;
+    }
+
+    out->has_udp  = true;
+    out->src_port = vlc_read_u16_be(l4 + 0u);
+    out->dst_port = vlc_read_u16_be(l4 + 2u);
+
+    size_t payload_len = avail_udp - VLC_UDP_HDR_LEN;
+    out->l7_data = (payload_len > 0u) ? (l4 + VLC_UDP_HDR_LEN) : NULL;
+    out->l7_len  = (uint32_t)payload_len;
+
+    decode_l7(out);
+    return !out->malformed;
+}
+
+static bool decode_l4(VlcDecodedPacket *out, const uint8_t *l4, size_t l4_len) {
+    if (out->ip_proto == VLC_IP_PROTO_TCP) {
+        return decode_tcp(out, l4, l4_len);
+    }
+    if (out->ip_proto == VLC_IP_PROTO_UDP) {
+        return decode_udp(out, l4, l4_len);
+    }
+
+    out->l7_data = (l4_len > 0u) ? l4 : NULL;
+    out->l7_len  = (uint32_t)l4_len;
     return true;
 }
 
