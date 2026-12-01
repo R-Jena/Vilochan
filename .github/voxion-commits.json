@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-11-30T13:59:51.191726+00:00",
+  "updated_at": "2026-12-01T07:07:45.159792+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -318,6 +318,19 @@
       "body": "",
       "files_changed": [
         "engine/src/detect_dns.c"
+      ]
+    },
+    {
+      "sha": "198b40077ea28b5c541aa49af6535b1f985b5d98",
+      "short_sha": "198b400",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-01T12:37:33+05:30",
+      "subject": "feat(engine): implement O(L) cleartext credential sniffer for HTTP and FTP",
+      "body": "",
+      "files_changed": [
+        "engine/src/detect_creds.c"
       ]
     }
   ]
