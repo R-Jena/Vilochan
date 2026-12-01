@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-01T07:08:55.831555+00:00",
+  "updated_at": "2026-12-01T07:10:42.668315+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -344,6 +344,19 @@
       "body": "",
       "files_changed": [
         "engine/src/detect_beacon.c"
+      ]
+    },
+    {
+      "sha": "dd4dc8c36140ce2d5a374fe3933a6d1bca004a1c",
+      "short_sha": "dd4dc8c",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-01T12:40:29+05:30",
+      "subject": "feat(wasm): implement bare-metal linear-memory arena and freestanding memory primitives",
+      "body": "",
+      "files_changed": [
+        "engine/abi/wasm_mem.c"
       ]
     }
   ]
