@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-02T05:20:50.499326+00:00",
+  "updated_at": "2026-12-02T05:23:49.366448+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -456,6 +456,20 @@
         "web/assets/logo.svg",
         "web/css/app.css",
         "web/index.html"
+      ]
+    },
+    {
+      "sha": "327fa900218fa26f2c66de8fd1b8eb32691eb8e5",
+      "short_sha": "327fa90",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-02T10:53:37+05:30",
+      "subject": "feat(web): implement dumb-pipe WASM ABI decoder and Canvas 2D IP graph",
+      "body": "",
+      "files_changed": [
+        "web/js/graph.js",
+        "web/js/pipe.js"
       ]
     }
   ]
