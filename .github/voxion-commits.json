@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-02T05:14:56.118509+00:00",
+  "updated_at": "2026-12-02T05:16:54.704802+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -426,6 +426,20 @@
       "body": "",
       "files_changed": [
         "tools/gen_fixtures.py"
+      ]
+    },
+    {
+      "sha": "4cf2c5156288036043b15163f41e5f9566cdb3a7",
+      "short_sha": "4cf2c51",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-02T10:46:42+05:30",
+      "subject": "test(diff,e2e): add ABI differential verifier and E2E integration tests",
+      "body": "",
+      "files_changed": [
+        "tests/integration/test_e2e_cli.py",
+        "tools/diff_verify.py"
       ]
     }
   ]
