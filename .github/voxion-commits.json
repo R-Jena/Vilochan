@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-02T05:12:43.248201+00:00",
+  "updated_at": "2026-12-02T05:14:56.118509+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -413,6 +413,19 @@
         "tests/fuzz/fuzz_pcap.c",
         "tests/unit/test_detectors.c",
         "tests/unit/test_runner.c"
+      ]
+    },
+    {
+      "sha": "7fc1c8cbcd75496d544df753b9819e5eed825d5c",
+      "short_sha": "7fc1c8c",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-02T10:44:43+05:30",
+      "subject": "feat(tools): add RFC-compliant PCAP fixture generator",
+      "body": "",
+      "files_changed": [
+        "tools/gen_fixtures.py"
       ]
     }
   ]
