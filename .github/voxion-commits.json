@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-01T07:10:42.668315+00:00",
+  "updated_at": "2026-12-02T05:08:32.994673+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -357,6 +357,20 @@
       "body": "",
       "files_changed": [
         "engine/abi/wasm_mem.c"
+      ]
+    },
+    {
+      "sha": "269a80a6a45ccc01e3e79f38160ee2b8b64a607b",
+      "short_sha": "269a80a",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-02T10:38:20+05:30",
+      "subject": "feat(wasm): add packed ABI exports and bare-metal wasm32 build script",
+      "body": "",
+      "files_changed": [
+        "engine/abi/wasm_exports.c",
+        "tools/build_wasm.sh"
       ]
     }
   ]
