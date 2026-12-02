@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-02T05:08:32.994673+00:00",
+  "updated_at": "2026-12-02T05:09:55.392633+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -371,6 +371,19 @@
       "files_changed": [
         "engine/abi/wasm_exports.c",
         "tools/build_wasm.sh"
+      ]
+    },
+    {
+      "sha": "8c5e8a72cf9eba02988ea804733a9c235fa779f4",
+      "short_sha": "8c5e8a7",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-02T10:39:43+05:30",
+      "subject": "feat(cli): implement native PCAP forensics CLI with --abi binary output",
+      "body": "",
+      "files_changed": [
+        "cli/main.c"
       ]
     }
   ]
