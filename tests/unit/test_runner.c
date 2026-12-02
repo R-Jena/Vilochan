@@ -22,9 +22,11 @@ void vlc_test_run_case(const char *name, void (*fn)(void)) {
 }
 
 void vlc_run_pcap_reader_tests(void);
+void vlc_run_detector_tests(void);
 
 int main(void) {
     vlc_run_pcap_reader_tests();
+    vlc_run_detector_tests();
 
     printf("\nUnit summary: %d run, %d failed\n", g_tests_run, g_tests_failed);
     return (g_tests_failed == 0) ? 0 : 1;
