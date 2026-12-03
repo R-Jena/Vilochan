@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-03T06:36:30.434989+00:00",
+  "updated_at": "2026-12-03T06:42:35.190783+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -505,6 +505,25 @@
         "dist/js/graph.js",
         "dist/js/pipe.js",
         "render.yaml"
+      ]
+    },
+    {
+      "sha": "876024dc3364f6e7ce43cf861d6c95dfd2462ef4",
+      "short_sha": "876024d",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-03T12:12:22+05:30",
+      "subject": "chore: switch to Apache-2.0 license, update brand logo, and harden Render free-tier YAML",
+      "body": "",
+      "files_changed": [
+        "LICENSE",
+        "README.md",
+        "dist/assets/favicon.svg",
+        "dist/assets/logo.svg",
+        "render.yaml",
+        "web/assets/favicon.svg",
+        "web/assets/logo.svg"
       ]
     }
   ]
