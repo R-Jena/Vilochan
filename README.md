@@ -1,4 +1,7 @@
-# Vilochan
+<div align="center">
+  <img src="web/assets/logo.svg" alt="Vilochan" width="130" height="130" />
+  <h1>Vilochan</h1>
+</div>
 
 Client-side PCAP network forensics and threat-detection engine compiled from pure C11 to bare-metal WebAssembly (`wasm32`), native CLI, and `libFuzzer` targets. All packet parsing and analysis run locally in browser linear memory with zero uploads and strict CSP (`connect-src 'none'`).
 
@@ -196,4 +199,4 @@ make fuzz
 
 - Vulnerability disclosure policy and threat model: [SECURITY.md](SECURITY.md)
 - Contribution constraints: [CONTRIBUTING.md](CONTRIBUTING.md)
-- License: MIT ([LICENSE](LICENSE))
+- License: Apache License 2.0 ([LICENSE](LICENSE))

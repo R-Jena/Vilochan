@@ -7,6 +7,9 @@ services:
     runtime: static
     branch: main
     buildCommand: >-
+      if [ ! -f dist/vilochan.wasm ] && command -v clang >/dev/null 2>&1 && command -v wasm-ld >/dev/null 2>&1; then
+        bash tools/build_wasm.sh;
+      fi &&
       mkdir -p dist && cp -R web/. dist/ &&
       if [ -f dist/vilochan.wasm ] && command -v python3 >/dev/null 2>&1; then
         python3 -c 'import base64,pathlib; p=pathlib.Path("dist/js/pipe.js"); b=base64.b64encode(pathlib.Path("dist/vilochan.wasm").read_bytes()).decode("ascii"); p.write_text("globalThis.__VILOCHAN_WASM_B64__=\""+b+"\";\n"+p.read_text(encoding="utf-8"), encoding="utf-8")';
