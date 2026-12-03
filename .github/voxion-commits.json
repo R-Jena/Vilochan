@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-03T06:42:35.190783+00:00",
+  "updated_at": "2026-12-03T06:47:57.569885+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -524,6 +524,20 @@
         "render.yaml",
         "web/assets/favicon.svg",
         "web/assets/logo.svg"
+      ]
+    },
+    {
+      "sha": "bc58487a03639676d3a66d8ee294327b26262c67",
+      "short_sha": "bc58487",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-03T12:17:43+05:30",
+      "subject": "chore: add compiled vilochan.wasm to dist",
+      "body": "",
+      "files_changed": [
+        "dist/js/pipe.js",
+        "dist/vilochan.wasm"
       ]
     }
   ]
