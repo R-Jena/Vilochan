@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-03T06:33:49.865733+00:00",
+  "updated_at": "2026-12-03T06:36:30.434989+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -484,6 +484,27 @@
       "files_changed": [
         "README.md",
         "tools/dev_server.py"
+      ]
+    },
+    {
+      "sha": "461888ca3838c451c2a22def39f3fe2686d85052",
+      "short_sha": "461888c",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-03T12:06:17+05:30",
+      "subject": "chore: assemble dist bundle and finalize v0.1.0 release readiness",
+      "body": "",
+      "files_changed": [
+        "CHANGELOG.md",
+        "Makefile",
+        "dist/assets/favicon.svg",
+        "dist/assets/logo.svg",
+        "dist/css/app.css",
+        "dist/index.html",
+        "dist/js/graph.js",
+        "dist/js/pipe.js",
+        "render.yaml"
       ]
     }
   ]
