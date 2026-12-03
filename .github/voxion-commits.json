@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-03T07:02:36.227394+00:00",
+  "updated_at": "2026-12-03T07:08:37.995287+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -554,6 +554,24 @@
         "dist/index.html",
         "web/css/app.css",
         "web/index.html"
+      ]
+    },
+    {
+      "sha": "3b94b69c4fffc0774315def3ac7a29c47d5c6c84",
+      "short_sha": "3b94b69",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-03T12:38:16+05:30",
+      "subject": "style(web): restore original schema with Cloudflare black palette and flat non-nested panels",
+      "body": "",
+      "files_changed": [
+        "dist/css/app.css",
+        "dist/index.html",
+        "dist/js/graph.js",
+        "web/css/app.css",
+        "web/index.html",
+        "web/js/graph.js"
       ]
     }
   ]
