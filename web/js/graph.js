@@ -235,8 +235,8 @@
           n.vy += (cy - n.y) * 0.04;
           const vlen = Math.max(1, Math.hypot(n.vx, n.vy));
           const stepLen = Math.min(vlen, temp);
-          n.x = Math.max(36, Math.min(this.width - 36, n.x + (n.vx / vlen) * stepLen));
-          n.y = Math.max(32, Math.min(this.height - 32, n.y + (n.vy / vlen) * stepLen));
+          n.x = Math.max(56, Math.min(this.width - 56, n.x + (n.vx / vlen) * stepLen));
+          n.y = Math.max(34, Math.min(this.height - 44, n.y + (n.vy / vlen) * stepLen));
         }
       }
     }
@@ -324,7 +324,7 @@
         ctx.fill();
       }
 
-      ctx.font = '11px "JetBrains Mono", ui-monospace, monospace';
+      ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif';
       ctx.textAlign = "center";
 
       for (const n of this.nodes) {
@@ -334,19 +334,19 @@
         if (isHover) {
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r + 5, 0, Math.PI * 2);
-          ctx.fillStyle = isThreat ? "rgba(234, 67, 53, 0.2)" : "rgba(79, 143, 247, 0.22)";
+          ctx.fillStyle = isThreat ? "rgba(234, 67, 53, 0.2)" : "rgba(0, 149, 234, 0.22)";
           ctx.fill();
         }
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = isThreat ? "#ea4335" : "#4f8ff7";
+        ctx.fillStyle = isThreat ? "#ea4335" : "#0095ea";
         ctx.fill();
         ctx.lineWidth = 1.5;
-        ctx.strokeStyle = "#0f131b";
+        ctx.strokeStyle = "#141414";
         ctx.stroke();
 
-        ctx.fillStyle = isHover ? "#ffffff" : "#cbd5e1";
+        ctx.fillStyle = isHover ? "#ffffff" : "#d4d4d4";
         ctx.fillText(n.ip, n.x, n.y + n.r + 14);
       }
 

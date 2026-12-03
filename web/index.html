@@ -1,175 +1,159 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
   <title>Vilochan — Client-Side PCAP Forensics</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <header class="cmdbar">
-    <div class="cmdbar-left">
+  <div class="app-shell">
+    <header class="topbar">
       <div class="brand">
-        <img src="assets/logo.svg" alt="Vilochan" class="brand-logo" width="26" height="26">
-        <span class="brand-name">Vilochan</span>
+        <img src="assets/logo.svg" alt="Vilochan" class="brand-logo" width="36" height="36">
+        <div class="brand-text">
+          <h1>Vilochan</h1>
+          <p>Client-Side PCAP Forensics</p>
+        </div>
       </div>
-      <span class="v-sep" aria-hidden="true"></span>
-      <span id="file-meta" class="file-crumb">No capture loaded &middot; Drop a .pcap file anywhere</span>
-      <button id="host-filter-chip" type="button" class="filter-chip" hidden>
-        <span id="host-filter-label"></span>
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
 
-    <div class="cmdbar-right">
-      <span id="engine-status" class="status-pill status-loading">
-        <i class="status-dot" aria-hidden="true"></i>
-        <span id="engine-status-text">Loading WASM&hellip;</span>
-      </span>
-      <button id="export-btn" type="button" class="btn btn-secondary" disabled>Export JSON</button>
-      <button id="theme-btn" type="button" class="btn btn-secondary" title="Toggle theme">Light</button>
-      <button id="browse-btn" type="button" class="btn btn-primary" disabled>Open .pcap</button>
-    </div>
-  </header>
+      <div class="topbar-meta">
+        <span class="pill pill-muted" title="All parsing runs locally in WebAssembly with connect-src 'none'">
+          Zero-Upload &middot; Local WASM
+        </span>
+        <span id="engine-status" class="pill pill-neutral">Loading engine&hellip;</span>
+      </div>
+    </header>
 
-  <main id="drop-zone" class="workbench-shell" tabindex="0" aria-label="Vilochan PCAP workspace">
-    <input id="file-input" type="file" accept=".pcap,.cap" hidden>
-
-    <div id="drop-overlay" class="drop-overlay" hidden>
-      <div class="drop-overlay-box">
-        <strong>Drop .pcap capture to analyze locally</strong>
-        <span>Runs in WebAssembly linear memory &middot; Zero network upload</span>
-      </div>
-    </div>
-
-    <div id="error-banner" class="error-banner" role="alert" hidden></div>
-
-    <section class="telemetry-strip" aria-label="Capture telemetry">
-      <div class="metric-cell">
-        <span class="metric-label">Packets</span>
-        <strong id="stat-packets" class="metric-value">&mdash;</strong>
-        <span id="stat-format" class="metric-sub">Waiting for capture</span>
-      </div>
-      <div class="metric-cell">
-        <span class="metric-label">Network Layer</span>
-        <strong id="stat-l3" class="metric-value">&mdash;</strong>
-        <span id="stat-l3-sub" class="metric-sub">IPv4 &middot; ARP</span>
-      </div>
-      <div class="metric-cell">
-        <span class="metric-label">Transport &amp; DNS</span>
-        <strong id="stat-l4" class="metric-value">&mdash;</strong>
-        <span id="stat-l4-sub" class="metric-sub">TCP &middot; UDP &middot; DNS</span>
-      </div>
-      <div class="metric-cell">
-        <span class="metric-label">Detections</span>
-        <strong id="stat-alerts" class="metric-value">&mdash;</strong>
-        <span id="stat-alerts-sub" class="metric-sub">4 C11 heuristic rules</span>
-      </div>
-      <div class="metric-cell">
-        <span class="metric-label">Capture Span</span>
-        <strong id="stat-span" class="metric-value">&mdash;</strong>
-        <span id="stat-span-sub" class="metric-sub">Local WASM ABI v1</span>
-      </div>
-    </section>
-
-    <section class="split-workbench">
-      <article class="panel graph-panel">
-        <div class="panel-head">
-          <div class="panel-title-group">
-            <h2>Host Topology</h2>
-            <span id="graph-subtitle" class="panel-sub">IPv4 communication graph</span>
+    <main class="workspace">
+      <section id="drop-zone" class="card drop-card" tabindex="0" aria-label="Drop PCAP file to analyze">
+        <input id="file-input" type="file" accept=".pcap,.cap" hidden>
+        <div class="drop-main">
+          <div class="drop-copy">
+            <h2>Inspect a packet capture</h2>
+            <p id="file-meta">Drop a libpcap file (classic or nanosecond, LE/BE) or choose from disk. Nothing leaves this browser.</p>
           </div>
-          <div class="panel-actions">
-            <div class="legend">
-              <span class="legend-item"><i class="dot dot-clean"></i>Clean</span>
-              <span class="legend-item"><i class="dot dot-warn"></i>Flagged</span>
+          <div class="drop-actions">
+            <button id="browse-btn" type="button" class="btn btn-primary" disabled>Select .pcap file</button>
+          </div>
+        </div>
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Capture summary">
+        <article class="card kpi-card">
+          <span class="kpi-label">Packets</span>
+          <strong id="stat-packets" class="kpi-value">&mdash;</strong>
+          <span id="stat-format" class="kpi-sub">Waiting for capture</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Network Layer</span>
+          <strong id="stat-l3" class="kpi-value">&mdash;</strong>
+          <span id="stat-l3-sub" class="kpi-sub">IPv4 &middot; ARP</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Transport &amp; DNS</span>
+          <strong id="stat-l4" class="kpi-value">&mdash;</strong>
+          <span id="stat-l4-sub" class="kpi-sub">TCP &middot; UDP &middot; DNS</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Threat Findings</span>
+          <strong id="stat-alerts" class="kpi-value">&mdash;</strong>
+          <span id="stat-alerts-sub" class="kpi-sub">4 active C11 detectors</span>
+        </article>
+      </section>
+
+      <section class="split-grid">
+        <article class="card panel graph-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Host Topology</h3>
+              <p id="graph-subtitle" class="panel-sub">IPv4 communication graph</p>
             </div>
-            <div class="btn-group">
-              <button id="graph-fit-btn" type="button" class="btn btn-compact">Fit</button>
-              <button id="graph-reset-btn" type="button" class="btn btn-compact">Reset</button>
+            <div class="panel-actions">
+              <div class="legend">
+                <span class="legend-item"><i class="dot dot-clean"></i>Clean</span>
+                <span class="legend-item"><i class="dot dot-warn"></i>Flagged</span>
+              </div>
+              <button id="graph-reset-btn" type="button" class="btn btn-ghost">Reset view</button>
             </div>
           </div>
-        </div>
-        <div id="graph-wrap" class="graph-wrap">
-          <canvas id="topology-canvas"></canvas>
-          <div id="graph-empty" class="empty-state">Drop a libpcap file (.pcap) or click Open .pcap to begin inspection.</div>
-          <div id="graph-tooltip" class="graph-tooltip" hidden></div>
-        </div>
-      </article>
+          <div id="graph-wrap" class="graph-wrap">
+            <canvas id="topology-canvas"></canvas>
+            <div id="graph-empty" class="empty-state">Load a capture to render host relationships.</div>
+            <div id="graph-tooltip" class="graph-tooltip" hidden></div>
+          </div>
+        </article>
 
-      <article class="panel alerts-panel">
+        <article class="card panel alerts-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Detections</h3>
+              <p class="panel-sub">Real-time C11 heuristic &amp; math rules</p>
+            </div>
+            <div id="alert-filters" class="filter-pills" role="tablist" aria-label="Filter detections">
+              <button type="button" class="pill-tab active" data-rule="all">All</button>
+              <button type="button" class="pill-tab" data-rule="1">SYN Scan</button>
+              <button type="button" class="pill-tab" data-rule="2">DNS</button>
+              <button type="button" class="pill-tab" data-rule="3">Creds</button>
+              <button type="button" class="pill-tab" data-rule="4">Beacon</button>
+            </div>
+          </div>
+          <div id="alerts-list" class="alerts-list">
+            <div class="empty-state">No findings yet.</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card panel tables-panel">
         <div class="panel-head">
-          <div class="panel-title-group">
-            <h2>Findings</h2>
-            <span class="panel-sub">Click a finding to isolate host</span>
-          </div>
-          <div id="alert-filters" class="segmented" role="tablist" aria-label="Filter detections">
-            <button type="button" class="seg-btn active" data-rule="all">All</button>
-            <button type="button" class="seg-btn" data-rule="1">SYN</button>
-            <button type="button" class="seg-btn" data-rule="2">DNS</button>
-            <button type="button" class="seg-btn" data-rule="3">Creds</button>
-            <button type="button" class="seg-btn" data-rule="4">Beacon</button>
-          </div>
-        </div>
-        <div id="alerts-list" class="alerts-list">
-          <div class="empty-state">No detections yet.</div>
-        </div>
-      </article>
-    </section>
-
-    <section class="panel ledger-panel">
-      <div class="panel-head">
-        <div class="panel-title-group">
-          <div class="segmented" role="tablist" aria-label="Topology tables">
-            <button id="tab-hosts" type="button" class="seg-btn active" data-tab="hosts">Hosts</button>
-            <button id="tab-flows" type="button" class="seg-btn" data-tab="flows">Directed Flows</button>
+          <div class="filter-pills" role="tablist" aria-label="Topology tables">
+            <button id="tab-hosts" type="button" class="pill-tab active" data-tab="hosts">Hosts</button>
+            <button id="tab-flows" type="button" class="pill-tab" data-tab="flows">Directed Flows</button>
           </div>
           <span id="table-count" class="panel-sub">0 entries</span>
         </div>
-        <div class="ledger-tools">
-          <input id="table-search" type="search" class="search-input" placeholder="Filter IP, port, protocol..." autocomplete="off" spellcheck="false">
+
+        <div id="hosts-table-wrap" class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Host IP</th>
+                <th class="num">Sent Pkts</th>
+                <th class="num">Recv Pkts</th>
+                <th class="num">Sent Bytes</th>
+                <th class="num">Recv Bytes</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="nodes-tbody">
+              <tr><td colspan="6" class="table-empty">No host data loaded.</td></tr>
+            </tbody>
+          </table>
         </div>
-      </div>
 
-      <div id="hosts-table-wrap" class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th data-sort="ip">Host IP</th>
-              <th class="num sortable" data-sort="packetsSent">Sent Pkts</th>
-              <th class="num sortable" data-sort="packetsRecv">Recv Pkts</th>
-              <th class="num sortable" data-sort="bytesSent">Sent Bytes</th>
-              <th class="num sortable" data-sort="bytesRecv">Recv Bytes</th>
-              <th class="sortable" data-sort="maxSeverity">Status</th>
-            </tr>
-          </thead>
-          <tbody id="nodes-tbody">
-            <tr><td colspan="6" class="table-empty">No host data loaded.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div id="flows-table-wrap" class="table-wrap" hidden>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Source</th>
-              <th>Destination</th>
-              <th class="num sortable" data-sort="primaryDstPort">Port</th>
-              <th>Protocols</th>
-              <th class="num sortable" data-sort="packetCount">Packets</th>
-              <th class="num sortable" data-sort="byteCount">Bytes</th>
-            </tr>
-          </thead>
-          <tbody id="edges-tbody">
-            <tr><td colspan="6" class="table-empty">No flow data loaded.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+        <div id="flows-table-wrap" class="table-wrap" hidden>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Destination</th>
+                <th class="num">Port</th>
+                <th>Protocols</th>
+                <th class="num">Packets</th>
+                <th class="num">Bytes</th>
+              </tr>
+            </thead>
+            <tbody id="edges-tbody">
+              <tr><td colspan="6" class="table-empty">No flow data loaded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script src="js/graph.js"></script>
   <script src="js/pipe.js"></script>
