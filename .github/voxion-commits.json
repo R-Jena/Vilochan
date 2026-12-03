@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-03T07:08:37.995287+00:00",
+  "updated_at": "2026-12-03T07:14:23.819259+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -572,6 +572,23 @@
         "web/css/app.css",
         "web/index.html",
         "web/js/graph.js"
+      ]
+    },
+    {
+      "sha": "ef253969cac184ea80700f713fda58b7f518ba4a",
+      "short_sha": "ef25396",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-03T12:44:10+05:30",
+      "subject": "docs,web: add copyright footer and link README hero to live Render site",
+      "body": "",
+      "files_changed": [
+        "README.md",
+        "dist/css/app.css",
+        "dist/index.html",
+        "web/css/app.css",
+        "web/index.html"
       ]
     }
   ]
