@@ -2,7 +2,7 @@
   "bot": "voxion-bot",
   "repository": "R-Jena/Vilochan",
   "branch": "main",
-  "updated_at": "2026-12-02T05:23:49.366448+00:00",
+  "updated_at": "2026-12-03T06:33:49.865733+00:00",
   "commits": [
     {
       "sha": "bc8839484c0a194dd5231d45f3be1353c088c3d9",
@@ -470,6 +470,20 @@
       "files_changed": [
         "web/js/graph.js",
         "web/js/pipe.js"
+      ]
+    },
+    {
+      "sha": "4e3ae95d34f58a9241871cb033bc0b3aca854f2c",
+      "short_sha": "4e3ae95",
+      "author_name": "R-Jena",
+      "author_email": "rjena.dev@gmail.com",
+      "github_actor": "R-Jena",
+      "committed_at": "2026-12-03T12:03:25+05:30",
+      "subject": "docs,tools: add local CSP/WASM dev server and technical README",
+      "body": "",
+      "files_changed": [
+        "README.md",
+        "tools/dev_server.py"
       ]
     }
   ]
