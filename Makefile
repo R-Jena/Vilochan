@@ -100,7 +100,7 @@ integration: cli fixtures
 	$(PYTHON) -m unittest tests/integration/test_e2e_cli.py
 
 dist:
-	@$(PYTHON) -c "import pathlib, shutil; src=pathlib.Path('web'); dst=pathlib.Path('$(DIST_DIR)'); dst.mkdir(parents=True, exist_ok=True); [shutil.copytree(p, dst/p.name, dirs_exist_ok=True) if p.is_dir() else shutil.copy2(p, dst/p.name) for p in src.iterdir()]"
+	@$(PYTHON) -c "import base64, pathlib, shutil; src=pathlib.Path('web'); dst=pathlib.Path('$(DIST_DIR)'); dst.mkdir(parents=True, exist_ok=True); [shutil.copytree(p, dst/p.name, dirs_exist_ok=True) if p.is_dir() else shutil.copy2(p, dst/p.name) for p in src.iterdir()]; wasm=dst/'vilochan.wasm'; pipe=dst/'js'/'pipe.js'; wasm.is_file() and pipe.is_file() and pipe.write_text('globalThis.__VILOCHAN_WASM_B64__=\"'+base64.b64encode(wasm.read_bytes()).decode('ascii')+'\";\n'+pipe.read_text(encoding='utf-8'), encoding='utf-8')"
 
 serve: dist
 	$(PYTHON) tools/dev_server.py

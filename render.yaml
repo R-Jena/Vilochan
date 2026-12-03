@@ -6,7 +6,11 @@ services:
     name: vilochan
     runtime: static
     branch: main
-    buildCommand: mkdir -p dist && cp -R web/. dist/
+    buildCommand: >-
+      mkdir -p dist && cp -R web/. dist/ &&
+      if [ -f dist/vilochan.wasm ] && command -v python3 >/dev/null 2>&1; then
+        python3 -c 'import base64,pathlib; p=pathlib.Path("dist/js/pipe.js"); b=base64.b64encode(pathlib.Path("dist/vilochan.wasm").read_bytes()).decode("ascii"); p.write_text("globalThis.__VILOCHAN_WASM_B64__=\""+b+"\";\n"+p.read_text(encoding="utf-8"), encoding="utf-8")';
+      fi
     staticPublishPath: ./dist
     pullRequestPreviewsEnabled: false
     headers:
